@@ -23,19 +23,19 @@ body {
     height: 100%;
 }
 
-#main {
+main {
     position: relative;
     width: 100%;
     height: 100vh;
     overflow: hidden;
 }
 
-#back {
+.back {
     width: 100%;
     height: 100vh;
 }
 
-#back img {
+.back img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -52,14 +52,10 @@ body {
     max-width: 1920px;
 }
 
-.workingarea {
-    height: 100vh;
-    width: 100%;
-}
 
 nav {
     position: fixed;
-    z-index: 2;
+    z-index: 10001;
     left: 50%;
     transform: translateX(-50%);
     width: 80%;
@@ -89,25 +85,20 @@ nav a {
     pointer-events: all;
 }
 
-.hero-container {
-    width: 100%;
+.hero {
+    width: 80%;
     height: 100%;
     display: flex;
     justify-content: space-between;
     padding-top: 20vh;
-}
-#hero {
-    width: 80%;
-    height: 100%;
     margin: 0 auto;
-    position: relative;
 }
 
 #heroleft {
     min-width: 50%;
 }
 
-#hero #elem {
+.hero #elem {
     height: 9vw;
     position: relative;
     overflow: hidden;
@@ -171,4 +162,23 @@ nav a {
     height: 100%;
     /* object-fit: cover; */
     object-position: 70% 60%;
+}
+
+
+/* Liquid overlay */
+
+.liquid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #b9ff36;
+  transform: translateY(100%);
+  pointer-events: none;
+  filter: url(#liquid-filter);
+}
+
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
 }

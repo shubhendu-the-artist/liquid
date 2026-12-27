@@ -4,66 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Shubhednu Garai</title>
     <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css" />
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div id="main">
-        <div class="workingarea" id="top">
-            <nav>
-                <div id="nleft">
-                    <img src="assets/logo.svg" alt="">
-                    <a href="#">products</a>
-                    <a href="#">about</a>
-                </div>
-                <div id="nright">
-                    <a href="#">pricing</a>
-                    <a href="#">contact</a>
-                </div>
-            </nav>
-            <div id="back">
-                <img src="assets/image_4.png" alt="">
+    <main id="main" data-barba="wrapper">
+        <!-- navbar -->
+        <nav>
+            <div id="nleft">
+                <img src="assets/logo.svg" alt="">
+                <a href="#">products</a>
+                <a href="about.html">about</a>
+            </div>
+            <div id="nright">
+                <a href="#">pricing</a>
+                <a href="#">contact</a>
+            </div>
+        </nav>
+        <!-- barba container -->
+        <div data-barba="container">
+            <div class="back">
+                <img src="assets/image_1.webp" alt="">
                 <img src="assets/image_3.jpg" alt="">
                 <img src="assets/image_2.jpg" alt="">
             </div>
-            <div class="top" id="workingarea">
-                <section id="hero">
-                    <div class="hero-container">
-                        <div id="heroleft">
-                            <div id="elem">
-                                <h1>shubhednu</h1>
-                                <h1>we are</h1>
-                                <h1>escape</h1>
-                            </div>
-                            <div id="elem">
-                                <h1>is a</h1>
-                                <h1>beyond</h1>
-                                <h1>from the</h1>
-                            </div>
-                            <div id="elem">
-                                <h1>developer.</h1>
-                                <h1>reality.</h1>
-                                <h1>ordinary.</h1>
-                            </div>
-                            <button>Explore Now</button>
+            <div class="top">
+                <section class="hero">
+                    <div id="heroleft">
+                        <div id="elem">
+                            <h1>shubhednu</h1>
+                            <h1>we are</h1>
+                            <h1>escape</h1>
                         </div>
-                        <div id="heroright">
-                            <p>Lorem ipsum dolor sit amet.</p>
-                            <div class="img"><img src="assets/image_1.jpg" alt=""></div>
-                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam, voluptate. Ipsa
-                                consequatur iure obcaecati, illum eaque quae, facilis quam ad debitis reprehenderit
-                                impedit assumenda soluta quaerat perferendis labore aspernatur? Non.</p>
-                            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Blanditiis quas assumenda
-                                excepturi molestias inventore doloribus dolorum dolores porro odit sunt?</p>
+                        <div id="elem">
+                            <h1>is a</h1>
+                            <h1>beyond</h1>
+                            <h1>from the</h1>
                         </div>
+                        <div id="elem">
+                            <h1>developer.</h1>
+                            <h1>reality.</h1>
+                            <h1>ordinary.</h1>
+                        </div>
+                        <button>Explore Now</button>
+                    </div>
+                    <div id="heroright">
+                        <p>Lorem ipsum dolor sit amet.</p>
+                        <div class="img"><img src="assets/image_1.jpg" alt=""></div>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam, voluptate. Ipsa
+                            consequatur iure obcaecati, illum eaque quae, facilis quam ad debitis reprehenderit
+                            impedit assumenda soluta quaerat perferendis labore aspernatur? Non.</p>
+                        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Blanditiis quas assumenda
+                            excepturi molestias inventore doloribus dolorum dolores porro odit sunt?</p>
                     </div>
                 </section>
             </div>
         </div>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    </main>
+
+<!-- Persistent liquid overlay -->
+  <div class="liquid-overlay"></div>
+
+  <!-- SVG filter -->
+  <svg class="svg-filters">
+    <filter id="liquid-filter">
+      <feTurbulence
+        id="liquid-noise"
+        type="fractalNoise"
+        baseFrequency="0.015 0.03"
+        numOctaves="2"
+      />
+      <feDisplacementMap
+        id="liquid-displacement"
+        in="SourceGraphic"
+        scale="0"
+      />
+    </filter>
+  </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
     <script type="text/javascript" src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
