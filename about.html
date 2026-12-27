@@ -5,15 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <section id="about" style="background-color: black; color: white;" class="page" data-barba="container"
-        data-barba-namespace="about">
-        <h1>About Me</h1>
-        <p>Developer and Data Analyst.</p>
-        <a href="projects.html">View Projects</a>
+    <nav aria-label="Main navigation">
+        <div id="nleft">
+            <a href="index.html" aria-label="Home"><img src="assets/logo.svg" alt="Home"></a>
+            <a href="index.html">products</a>
+            <a href="about.html" aria-current="page">about</a>
+        </div>
+        <div id="nright">
+            <a href="#">pricing</a>
+            <a href="#">contact</a>
+        </div>
+    </nav>
+    <section id="about">
+        <main class="top">
+            <h1>About Me</h1>
+            <p>Developer and Data Analyst.</p>
+            <a href="projects.html">View Projects</a>
+        </main>
     </section>
+    <script src="liquid-transition.js"></script>
 </body>
 
 </html>
