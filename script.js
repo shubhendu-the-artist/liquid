@@ -56,9 +56,14 @@ elems.forEach(function (elem) {
 })
 
 // Barba.js transition
-const { gsap, barba } = window;
 
-const overlay = document.querySelector(".liquid-overlay");
+/* =================================
+   LIQUID PAGE TRANSITION
+   BARBA + GSAP
+================================= */
+
+const blob = document.querySelector("#liquid-blob");
+const overlay = document.querySelector(".liquid-transition");
 
 const displacement = document.querySelector(
   "#liquid-displacement"
@@ -66,7 +71,128 @@ const displacement = document.querySelector(
 
 const noise = document.querySelector("#liquid-noise");
 
-gsap.set(overlay, { yPercent: 100 });
+
+// Initial state
+gsap.set(overlay, {
+  autoAlpha: 0
+});
+
+gsap.set(blob, {
+  attr: {
+    r: 0
+  }
+});
+
+gsap.set(displacement, {
+  attr: {
+    scale: 0
+  }
+});
+
+
+// Liquid transition settings
+const settings = {
+  duration: 1.2,
+  maxRadius: 120,
+  distortion: 85,
+  color: "#b9ff36"
+};
+
+
+// Keep liquid color consistent
+blob.setAttribute("fill", settings.color);
+
+
+// ---------------------------------
+// LEAVE ANIMATION
+// ---------------------------------
+
+function liquidLeave() {
+
+  const tl = gsap.timeline();
+
+  tl.set(overlay, {
+    autoAlpha: 1
+  });
+
+  // Expand liquid blob
+  tl.to(blob, {
+    attr: {
+      r: settings.maxRadius
+    },
+    duration: settings.duration,
+    ease: "power3.inOut"
+  });
+
+  // Increase liquid distortion
+  tl.to(displacement, {
+    attr: {
+      scale: settings.distortion
+    },
+    duration: settings.duration,
+    ease: "power2.inOut"
+  }, "<");
+
+  // Animate noise frequency
+  tl.to(noise, {
+    attr: {
+      baseFrequency: "0.025 0.04"
+    },
+    duration: settings.duration,
+    ease: "power2.inOut"
+  }, "<");
+
+  return tl;
+}
+
+
+// ---------------------------------
+// ENTER ANIMATION
+// ---------------------------------
+
+function liquidEnter() {
+
+  const tl = gsap.timeline();
+
+  // Contract liquid blob
+  tl.to(blob, {
+    attr: {
+      r: 0
+    },
+    duration: settings.duration,
+    ease: "power3.inOut"
+  });
+
+  // Remove distortion
+  tl.to(displacement, {
+    attr: {
+      scale: 0
+    },
+    duration: settings.duration,
+    ease: "power2.out"
+  }, "<");
+
+  // Reset noise
+  tl.to(noise, {
+    attr: {
+      baseFrequency: "0.012 0.018"
+    },
+    duration: settings.duration,
+    ease: "power2.out"
+  }, "<");
+
+  // Hide overlay after animation
+  tl.set(overlay, {
+    autoAlpha: 0
+  });
+
+  return tl;
+}
+
+
+// ---------------------------------
+// BARBA INITIALIZATION
+// ---------------------------------
 
 barba.init({
 
@@ -77,52 +203,12 @@ barba.init({
     {
       name: "liquid-transition",
 
-      async leave(data) {
-
-
-        const tl = gsap.timeline();
-
-        tl.to(overlay, {
-          yPercent: 0,
-          duration: 0.8,
-          ease: "power3.inOut"
-        });
-
-        tl.to(displacement, {
-          attr: { scale: 100 },
-          duration: 0.8,
-          ease: "power2.inOut"
-        }, "<");
-
-        await tl;
-
+      async leave() {
+        await liquidLeave();
       },
 
-      async enter(data) {
-
-        const tl = gsap.timeline();
-
-        tl.to(displacement, {
-          attr: { scale: 0 },
-          duration: 0.7
-        });
-
-
-        tl.to(overlay, {
-          yPercent: -100,
-          duration: 1,
-          ease: "power3.inOut"
-        }, "-=0.3");
-
-        tl.from(data.next.container, {
-          opacity: 0,
-          y: 30,
-          duration: 0.7
-        }, "-=0.6");
-        await tl;
-
-        gsap.set(overlay, { yPercent: 100 });
-
+      async enter() {
+        await liquidEnter();
       }
 
     }
